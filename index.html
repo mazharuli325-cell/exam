@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uttoron Career & Skill Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --p: #1e40af; --s: #2563eb; --acc: #ef4444; --bg: #f8fafc; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; padding: 0; }
+        
+        /* Highlighting Ticker */
+        #ticker { background: var(--acc); color: white; padding: 10px; display: none; font-weight: bold; }
+
+        header { background: var(--p); color: white; text-align: center; padding: 40px 20px; }
+        .container { max-width: 900px; margin: -40px auto 40px; background: white; padding: 30px; border-radius: 12px; shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+        .card { border: 2px solid #e2e8f0; padding: 20px; text-align: center; border-radius: 10px; cursor: pointer; transition: 0.3s; }
+        .card:hover { border-color: var(--s); background: #f0f9ff; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        th { background: #f1f5f9; }
+        .hidden { display: none; }
+        
+        /* Admin Form */
+        .admin-box { background: #f1f5f9; padding: 20px; border-radius: 10px; margin-top: 20px; }
+        input, select { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #cbd5e1; border-radius: 5px; box-sizing: border-box;}
+        .btn { background: var(--p); color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
+        footer { text-align: center; padding: 20px; color: #64748b; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <div id="ticker"><marquee id="ticker-msg"></marquee></div>
+
+    <header>
+        <h1>Uttoron Career & Skill Academy</h1>
+        <p>Routine & Exam Management System</p>
+    </header>
+
+    <div class="container">
+        <div id="user-view">
+            <h2 align="center">Courses</h2>
+            <div id="course-list" class="grid"></div>
+        </div>
+
+        <div id="routine-view" class="hidden">
+            <button onclick="showHome()" style="margin-bottom:10px;">← Back</button>
+            <h2 id="course-name-title"></h2>
+            <table>
+                <thead>
+                    <tr><th>Date</th><th>Subject</th><th>Status</th></tr>
+                </thead>
+                <tbody id="routine-table-body"></tbody>
+            </table>
+        </div>
+
+        <div id="admin-panel" class="hidden">
+            <hr>
+            <h2>Admin Dashboard</h2>
+            <div class="admin-box">
+                <h3>1. Add Course</h3>
+                <input type="text" id="add-course-name" placeholder="Course Name">
+                <button class="btn" onclick="apiAddCourse()">Save Course</button>
+            </div>
+            <div class="admin-box">
+                <h3>2. Add Routine</h3>
+                <select id="admin-course-select"></select>
+                <input type="date" id="exam-date">
+                <input type="text" id="subject-name" placeholder="Subject Name">
+                <label><input type="checkbox" id="is-permitted"> Permission Confirmed?</label>
+                <button class="btn" onclick="apiAddRoutine()">Publish Routine</button>
+            </div>
+            <button onclick="logout()" style="margin-top:20px; color:red;">Logout</button>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Uttoron Academy | <a href="#" onclick="loginPrompt()">Admin Login</a>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+:root {
+    --primary: #1e3a8a; /* Deep Blue */
+    --accent: #f97316;  /* Orange */
+    --bg: #f3f4f6;
+}
+
+body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; padding: 0; }
+header { background: var(--primary); color: white; text-align: center; padding: 20px; }
+
+#ticker-container { background: var(--accent); color: white; padding: 10px; font-weight: bold; }
+.ticker-hidden { display: none; }
+
+main { max-width: 900px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+
+.grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 20px; }
+.course-card { background: #e5e7eb; padding: 15px; text-align: center; cursor: pointer; border-radius: 5px; transition: 0.3s; }
+.course-card:hover { background: var(--primary); color: white; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+th { background-color: #f8fafc; }
+
+.hidden { display: none; }
+.admin-box { border: 1px solid #ddd; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+button { background: var(--primary); color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; }
+input, select { padding: 8px; margin: 5px 0; width: 100%; display: block; }
